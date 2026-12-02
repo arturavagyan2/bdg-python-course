@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project environment guide · BDG</title><link rel="stylesheet" href="../../assets/site.css">
+</head><body><main><header><a href="../../index.html">BDG · Python &amp; AI</a></header>
+<article><h1 id="project-environment-guide">Project environment guide</h1>
+<p>Run these in a terminal, in your own copy of the task folder. Not in a Python cell or at the <code>&gt;&gt;&gt;</code> prompt. Python 3.12+ is the class version. No paid account is needed. A/B/C share one A folder; E is a new project folder. Do not run commands in the course source or an existing homework environment.</p>
+<h2 id="1-choose-the-base-python">1 · Choose the base Python</h2>
+<p>Linux/macOS: <code>python3 --version</code>. Windows: <code>py -3 --version</code>. If the reported version is below 3.12, ask for the prepared class interpreter. For example, use <code>python3.12</code> or <code>py -3.12</code> when that version is installed. A new environment uses the Python that creates it; it does not download a newer Python.
+Run <code>python3 env_info.py</code> (Windows: <code>py -3 env_info.py</code>) before creation. Record the path and Boolean. If it is already an environment, record that instead of claiming it is the base Python.</p>
+<h2 id="2-create-and-activate">2 · Create and activate</h2>
+<p>From the copied A folder (the one containing env_info.py):</p>
+<p>Linux/macOS, bash or zsh:</p>
+<pre><code class="language-bash">python3 -m venv .venv
+source .venv/bin/activate
+</code></pre>
+<p>Windows PowerShell:</p>
+<pre><code class="language-powershell">py -3 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+</code></pre>
+<p>Windows Command Prompt:</p>
+<pre><code class="language-bat">py -3 -m venv .venv
+.venv\Scripts\activate.bat
+</code></pre>
+<p>Creation writes local environment files. Activation changes command lookup in this terminal. It does not switch an open notebook kernel or every terminal.</p>
+<h2 id="3-verify-select-deactivate">3 · Verify, select, deactivate</h2>
+<p>After activation, all systems:</p>
+<pre><code class="language-bash">python env_info.py
+python -m pip --version
+deactivate
+</code></pre>
+<p>The path should be in this A/.venv and the Boolean True. pip should also point inside .venv. Deactivate does not delete anything. Run without activation: Linux/macOS <code>.venv/bin/python env_info.py</code>; PowerShell <code>.\.venv\Scripts\python.exe env_info.py</code>; Command Prompt <code>.venv\Scripts\python.exe env_info.py</code>.</p>
+<p>VS Code: Command Palette → <strong>Python: Select Interpreter</strong> → choose this folder’s .venv executable, or Enter interpreter path. Reopen a terminal and verify; do not assume an existing terminal changed. The notebook kernel selector is separate. Keep your prepared Jupyter kernel for the workbook; use the terminal project Python for package scripts. Installing ipykernel into each small environment is not required for these tasks.</p>
+<h2 id="4-install-inspect-update-remove">4 · Install, inspect, update, remove</h2>
+<p>Activate A/.venv again with the command above. Copy B/format_counts.py here. Use only this disposable class environment:</p>
+<pre><code class="language-bash">python -m pip install humanize==4.12.0
+python -m pip show humanize
+python -m pip install --upgrade humanize==4.13.0
+python -m pip show humanize
+python -m pip uninstall -y humanize
+python -m pip show humanize
+python -m pip install humanize==4.13.0
+python format_counts.py
+</code></pre>
+<p>The middle show after uninstall intentionally reports the package missing (a non-zero exit), not a failed classroom installation. Reinstall before continuing. 4.13.0 is a fixed classroom version, not a claim about the latest release. Pinning makes everyone’s experiment comparable. intcomma returns formatted text; import alone does not run your report. Do not use sudo or change the system Python to fix this exercise.</p>
+<h2 id="5-record-and-recreate">5 · Record and recreate</h2>
+<p>With only humanize installed in A/.venv:</p>
+<pre><code class="language-bash">python -m pip freeze &gt; requirements.txt
+deactivate
+</code></pre>
+<p>Open requirements.txt in the editor. Expect <code>humanize==4.13.0</code>; investigate extra dependencies rather than freezing the large Jupyter tool environment. <code>&gt;</code> replaces the named file. Create <code>.venv-copy</code> using the same creation command as §2, replacing only the directory name. Activate <code>.venv-copy</code> with its OS-specific activation command. Then:</p>
+<pre><code class="language-bash">python -m pip install -r requirements.txt
+python format_counts.py
+python -m pip show humanize
+</code></pre>
+<p>The outputs must match your first environment. requirements.txt is a package snapshot, not Python itself, your source, or a guarantee of identical operating systems. Keep Python 3.12+ and the run commands in README.md. Recreate environments; do not move or commit their folders.</p>
+<h2 id="6-practical-fallbacks">6 · Practical fallbacks</h2>
+<ul>
+<li><strong>PowerShell blocks activation:</strong> use Command Prompt activation or the explicit <code>.\.venv\Scripts\python.exe</code> path for both the program and <code>-m pip</code>. You do not need to change machine security policy.</li>
+<li><strong>Linux says ensurepip/venv unavailable:</strong> save the exact message and ask for instructor help with the OS package. Do not run administrator installation during the coding block. Use a prepared disposable environment or pair for the command steps; make predictions independently and rerun yourself later.</li>
+<li><strong>Offline:</strong> instructor can provide wheels for humanize 4.12.0 and 4.13.0. Replace an install with <code>python -m pip install --no-index --find-links /path/to/wheels humanize==4.13.0</code> (quote paths with spaces). Use 4.12.0 for the first install; retain <code>--upgrade</code> for the version change. To restore requirements offline use <code>python -m pip install --no-index --find-links /path/to/wheels -r requirements.txt</code>. Ask for the actual wheel folder; it is not included in the student project. Alternatively pair for the package step while writing the pure-Python accumulation locally, then verify the real dependency later. Do not claim an offline draft passed installation.</li>
+<li><strong>Import fails after installation:</strong> compare <code>python -m pip --version</code>, <code>python -m pip show humanize</code>, and the Python path from env_info.py. Check for a local humanize.py. Do not install random similarly named packages.</li>
+<li><strong>Git/auth blocked:</strong> save locally, commit using Git, fix authentication separately. A website upload does not replace push. Check <code>git status</code> and <code>git diff --cached --name-only</code>; no .venv or .venv-copy belongs in the commit.</li>
+</ul>
+</article><footer>Keep a copy of downloaded practice files before editing them.</footer>
+</main></body></html>

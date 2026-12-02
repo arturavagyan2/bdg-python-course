@@ -1,0 +1,3 @@
+# Lesson 13 · Script route
+Use [../practice.ipynb](../practice.ipynb) for the full task briefs and expected behavior. Choose the notebook or script route, not both sets. Copy files into your own classwork first.
+A/env_info.py runs in a real environment; B/format_counts.py should be copied into A. C recreates the A dependency in .venv-copy. D is an interpreter-evidence investigation. E is a separate real project; its README and empty implementation are starters. r.py is the R script fallback; D is written evidence in a notebook or a separate notes file. Use ../setup.md for OS-specific commands.

@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Debugger rehearsal · W6 and D · BDG</title><link rel="stylesheet" href="../../assets/site.css">
+</head><body><main><header><a href="../../index.html">BDG · Python &amp; AI</a></header>
+<article><h1 id="debugger-rehearsal-w6-and-d">Debugger rehearsal · W6 and D</h1>
+<ol>
+<li>Open your own copy of debug_total.py, not a notebook cell. Select <strong>Python: Select Interpreter</strong> in VS Code’s Command Palette and choose your class Python. This code uses no external packages.</li>
+<li>Run the script once in the integrated terminal. Compare the actual answer with the stated expected sum. Add a temporary <code>print(&quot;before&quot;, price, total)</code> immediately before the loop’s update, then <code>print(&quot;after&quot;, total)</code> immediately after it. Run again; record the first two iterations.</li>
+<li>Click the gutter to the left of the update line to set a red breakpoint. Choose <strong>Python Debugger: Debug Python File</strong> from the Run button menu, or Run and Debug → Python Debugger → Python File. The free Microsoft Python and Python Debugger extensions must be installed before class; prompts/labels may vary by VS Code version.</li>
+<li>When paused, the highlighted line is <strong>next to execute</strong>. Expand Variables / Locals and inspect price and total. <strong>Step Over (F10)</strong> executes that line; compare total. <strong>Continue (F5)</strong> reaches the next breakpoint. Use the toolbar buttons if function keys are intercepted. <strong>Stop (Shift+F5)</strong> ends this run.</li>
+<li>Explain the difference between expected and observed values before changing the update. Repair, remove temporary prints and rerun every task case. A breakpoint does not change the saved program.</li>
+</ol>
+<p>If the debugger extension is unavailable, complete the same trace with prints and record that the breakpoint rehearsal remains to do. Do not spend the whole coding block installing tools. Pair briefly for the breakpoint step, then check your own code independently.</p>
+</article><footer>Keep a copy of downloaded practice files before editing them.</footer>
+</main></body></html>

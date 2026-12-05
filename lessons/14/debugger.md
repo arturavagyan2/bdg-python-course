@@ -1,0 +1,8 @@
+# Debugger rehearsal · W6 and D
+1. Open your own copy of debug_total.py, not a notebook cell. Select **Python: Select Interpreter** in VS Code’s Command Palette and choose your class Python. This code uses no external packages.
+2. Run the script once in the integrated terminal. Compare the actual answer with the stated expected sum. Add a temporary `print("before", price, total)` immediately before the loop’s update, then `print("after", total)` immediately after it. Run again; record the first two iterations.
+3. Click the gutter to the left of the update line to set a red breakpoint. Choose **Python Debugger: Debug Python File** from the Run button menu, or Run and Debug → Python Debugger → Python File. The free Microsoft Python and Python Debugger extensions must be installed before class; prompts/labels may vary by VS Code version.
+4. When paused, the highlighted line is **next to execute**. Expand Variables / Locals and inspect price and total. **Step Over (F10)** executes that line; compare total. **Continue (F5)** reaches the next breakpoint. Use the toolbar buttons if function keys are intercepted. **Stop (Shift+F5)** ends this run.
+5. Explain the difference between expected and observed values before changing the update. Repair, remove temporary prints and rerun every task case. A breakpoint does not change the saved program.
+
+If the debugger extension is unavailable, complete the same trace with prints and record that the breakpoint rehearsal remains to do. Do not spend the whole coding block installing tools. Pair briefly for the breakpoint step, then check your own code independently.

@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 15 · Run tests in real files · BDG</title><link rel="stylesheet" href="../../assets/site.css">
+</head><body><main><header><a href="../../index.html">BDG · Python &amp; AI</a></header>
+<article><h1 id="lesson-15-run-tests-in-real-files">Lesson 15 · Run tests in real files</h1>
+<p>Copy practice-project into your own classwork/lesson-15 folder. Use that copy; calculator.subtract is deliberately wrong for D. Test files are incomplete. Defining test functions in a notebook does not run pytest.</p>
+<h2 id="1-select-the-project-environment">1. Select the project environment</h2>
+<p>From your copied project folder on Ubuntu/macOS:</p>
+<pre><code class="language-bash">python3 -m venv .venv
+source .venv/bin/activate
+python -c &quot;import sys; print(sys.executable)&quot;
+python -m pip install -r requirements.txt
+python -m pytest --version
+</code></pre>
+<p>Windows PowerShell:</p>
+<pre><code class="language-powershell">py -m venv .venv
+.venv\Scripts\Activate.ps1
+python -c &quot;import sys; print(sys.executable)&quot;
+python -m pip install -r requirements.txt
+python -m pytest --version
+</code></pre>
+<p>If activation is blocked, use <code>.venv/bin/python</code> on Ubuntu or <code>.venv\Scripts\python.exe</code> on Windows before <code>-m pip</code> / <code>-m pytest</code>. Do not change machine-wide execution policy. Select this interpreter in VS Code separately. A notebook can keep the already prepared Jupyter kernel; no fixture execution in the notebook is required.</p>
+<h2 id="2-run-the-right-thing">2. Run the right thing</h2>
+<p>Start with the copied <code>check_a.py</code>: <code>python check_a.py</code>. Its assertion failure is intentional until you repair the expectation.</p>
+<p>After writing B/C/D tests, run these in the terminal from the project root:</p>
+<pre><code class="language-bash">python -m pytest -q
+python -m pytest test_calculator.py -q
+python -m pytest test_calculator.py::test_divide_positive -q
+python -m pytest --collect-only -q
+</code></pre>
+<p>Use <strong>your actual test function name</strong> for a node ID. pytest discovers <code>test_*.py</code> files and <code>test_*</code> functions. <code>check_a.py</code> is a separate assertion investigation, not a discovered test. <code>python test_calculator.py</code> may only define functions and exit. “No tests ran” is not a passing test suite. A collection/import error happens before a test body runs; check directory, interpreter and names. A failed assertion reports the comparison to investigate. An unexpected exception is a test failure too.</p>
+<p>To run C tests in reverse order, give both node IDs: <code>python -m pytest test_contacts.py::test_original_phone test_contacts.py::test_change_phone -q</code> (substitute your names).</p>
+<h2 id="3-demonstration-folders">3. Demonstration folders</h2>
+<p>The instructor uses <code>demo/test_project/</code> for W2–W4 and <code>demo/broken/</code> for W5, in copies. From either copied folder, run <code>python -m pytest -q</code>. W5 intentionally fails before its fee function is repaired. These are worked examples, not practice answers.</p>
+<h2 id="4-if-setup-blocks-you">4. If setup blocks you</h2>
+<p>Timebox setup help to five minutes. Continue A with ordinary Python assertions and plan B/C/E as input → expected value or exact exception → reason. Work alongside a partner with pytest and record that a local pytest run is pending. Do not claim a notebook definition or ordinary assert script proves fixture/discovery behavior. The instructor can prepare a local wheel cache or paired machine; no account or paid service is required. Return to real pytest when setup is available.</p>
+<p>Git: inspect staged files, commit locally and push from your own repository. Do not commit .venv, caches or use website uploads as a substitute for Git authentication.</p>
+</article><footer>Keep a copy of downloaded practice files before editing them.</footer>
+</main></body></html>

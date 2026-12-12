@@ -1,0 +1,108 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 16 · Small string and pattern reference · BDG</title><link rel="stylesheet" href="../../assets/site.css">
+</head><body><main><header><a href="../../index.html">BDG · Python &amp; AI</a></header>
+<article><h1 id="lesson-16-small-string-and-pattern-reference">Lesson 16 · Small string and pattern reference</h1>
+<p>Use string methods for known separators, prefixes and suffixes. Use re when you need a repeating shape. Work on text in memory today; Lesson 22 reuses this in log files.</p>
+<table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Operation</th>
+<th>Important distinction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Outer whitespace</td>
+<td>text.strip()</td>
+<td>Does not remove internal whitespace.</td>
+</tr>
+<tr>
+<td>Case</td>
+<td>text.lower() / text.upper()</td>
+<td>Returns new text.</td>
+</tr>
+<tr>
+<td>Pieces / recombine</td>
+<td>text.split() / &quot; &quot;.join(parts)</td>
+<td>join combines strings; no-argument split handles whitespace runs.</td>
+</tr>
+<tr>
+<td>Fixed change / edge</td>
+<td>replace / startswith / endswith</td>
+<td>Prefer these to regex when sufficient.</td>
+</tr>
+<tr>
+<td>Position</td>
+<td>text.find(part)</td>
+<td>Zero is found; -1 is absent.</td>
+</tr>
+<tr>
+<td>Display</td>
+<td>f&quot;{value:7.2f}&quot;</td>
+<td>Minimum width 7, two decimal places.</td>
+</tr>
+<tr>
+<td>First shape / all</td>
+<td>re.search / re.findall</td>
+<td>Match or None versus list.</td>
+</tr>
+<tr>
+<td>Entire value</td>
+<td>re.fullmatch</td>
+<td>Matching a fragment is not validation.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="build-a-pattern-a-piece-at-a-time">Build a pattern a piece at a time</h2>
+<table>
+<thead>
+<tr>
+<th>Pattern part</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>r&quot;...&quot;</td>
+<td>Raw Python string; retains backslashes for re.</td>
+</tr>
+<tr>
+<td>[A-Z], [0-9]</td>
+<td>One uppercase ASCII letter / ASCII digit.</td>
+</tr>
+<tr>
+<td>\d, \w, \s</td>
+<td>Decimal digit / Unicode letter-digit-underscore / whitespace. \w is one character, not an entire word.</td>
+</tr>
+<tr>
+<td>+, *, ?</td>
+<td>One or more / zero or more / optional preceding item.</td>
+</tr>
+<tr>
+<td>{3}, {2,4}, {2,}</td>
+<td>Exactly 3 / 2 through 4 / at least 2 repeats.</td>
+</tr>
+<tr>
+<td>. / .</td>
+<td>Any character except newline / literal dot.</td>
+</tr>
+<tr>
+<td>\b</td>
+<td>Word boundary; underscore counts as a word character.</td>
+</tr>
+<tr>
+<td>(part)</td>
+<td>Capturing group: group(1), group(2), etc.; group(0) is the whole match.</td>
+</tr>
+</tbody>
+</table>
+<p>With no capture groups, findall returns full matching strings. With two groups, it returns tuples of their strings. A failed search/fullmatch returns None; guard it before group(). Do not use an unescaped dot where you require a literal dot. search may extract a fragment from a larger token. fullmatch covers the complete input without a separate ^/$ rule.</p>
+<p>These patterns are limited classroom rules:</p>
+<pre><code class="language-python">email_like = r&quot;[A-Za-z0-9_.+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}&quot;
+phone = r&quot;[0-9]{3}-[0-9]{6}&quot;
+</code></pre>
+<p>Neither proves an address exists or conforms to every real-world standard. For phone numbers, follow the format actually required by your application; this is not a national numbering policy. Extraction can return matching fragments inside a larger string.</p>
+</article><footer>Keep a copy of downloaded practice files before editing them.</footer>
+</main></body></html>

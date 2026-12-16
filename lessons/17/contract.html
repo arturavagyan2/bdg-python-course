@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact import contract · BDG</title><link rel="stylesheet" href="../../assets/site.css">
+</head><body><main><header><a href="../../index.html">BDG · Python &amp; AI</a></header>
+<article><h1 id="contact-import-contract">Contact import contract</h1>
+<p>Build <code>import_contacts(raw_contacts)</code> as an in-memory feature for the contact book. Input is a list of strings, one record per string. All examples are synthetic. This is a simplified classroom phone rule, not real-world phone validation. No files, accounts or packages are needed.</p>
+<h2 id="record-rules-in-this-order">Record rules, in this order</h2>
+<ol>
+<li>A record must contain <strong>exactly one literal <code>|</code></strong>. Missing or extra separators reject the record with <code>separator</code>. Blank lines count as records and fail this rule. Do not skip them before numbering.</li>
+<li>Clean the name with <code>&quot; &quot;.join(name.split())</code>: remove outer whitespace and collapse internal whitespace. Preserve case and punctuation. A name with no characters after cleanup rejects with <code>empty name</code>. No other name rule applies.</li>
+<li>The phone field may contain only ASCII digits <code>0</code>–<code>9</code>, the ordinary ASCII space, and <code>-</code>. Tabs, newlines, letters, <code>+</code>, parentheses and non-ASCII digits reject with <code>phone characters</code>. Check allowed characters <strong>before</strong> removing spaces/hyphens. Do not strip the whole record first.</li>
+<li>Remove ordinary spaces and hyphens from the phone. The result must contain <strong>exactly nine digits</strong>, including any leading zero. Otherwise reject with <code>phone length</code>. A missing phone is a length failure.</li>
+<li>Compare the normalized phone against phones of <strong>previously accepted</strong> records in this batch. Keep the first valid record; reject every later occurrence with <code>duplicate phone</code>, even if its name differs. An invalid record never reserves a phone. Different phones may share a name. Each call starts with an empty duplicate set.</li>
+</ol>
+<p>When a record violates several rules, report only the first applicable reason above. Continue with the next record after a rejection. Do not sort either output.</p>
+<h2 id="function-boundaries">Function boundaries</h2>
+<ul>
+<li><code>compact_phone(phone)</code> is supplied: removes ASCII spaces/hyphens only. It does <strong>not</strong> validate.</li>
+<li><code>normalize_phone(phone)</code> returns nine-digit text, or raises <code>ValueError(&quot;phone characters&quot;)</code> / <code>ValueError(&quot;phone length&quot;)</code>.</li>
+<li><code>parse_contact(line)</code> returns a <strong>new</strong> <code>{&quot;name&quot;: cleaned_name, &quot;phone&quot;: normalized_phone}</code> dictionary, or raises <code>ValueError</code> with one of the first four reasons. It handles one record and knows nothing about duplicates.</li>
+<li><code>import_contacts(raw_contacts)</code> returns <code>(accepted, rejected)</code>, a tuple of two lists. Catch <code>ValueError</code> from parsing <strong>inside the loop</strong>. Accepted entries have exactly <code>name</code> and <code>phone</code>. Rejected entries have exactly <code>line</code>, <code>raw</code>, <code>reason</code>, where <code>line</code> is the original 1-based position, <code>raw</code> is the original string unchanged, and <code>reason</code> is the exact reason text above. Each input record belongs to exactly one output list.</li>
+<li>Do not modify <code>raw_contacts</code>. Return fresh lists/dictionaries on each call. Empty input returns <code>([], [])</code>. Rejections are normal import results, not reasons to stop the batch.</li>
+</ul>
+<h2 id="worked-batch">Worked batch</h2>
+<pre><code class="language-python">raw_contacts = [
+    &quot; Mina | 091-123-456 &quot;,
+    &quot;OMAR|099 222 333&quot;,
+    &quot;mina|091123456&quot;,
+    &quot;Lilit|&quot;,
+    &quot;invalid record&quot;,
+]
+</code></pre>
+<p>Expected accepted:</p>
+<pre><code class="language-python">[{&quot;name&quot;: &quot;Mina&quot;, &quot;phone&quot;: &quot;091123456&quot;},
+ {&quot;name&quot;: &quot;OMAR&quot;, &quot;phone&quot;: &quot;099222333&quot;}]
+</code></pre>
+<p>Expected rejected:</p>
+<pre><code class="language-python">[{&quot;line&quot;: 3, &quot;raw&quot;: &quot;mina|091123456&quot;, &quot;reason&quot;: &quot;duplicate phone&quot;},
+ {&quot;line&quot;: 4, &quot;raw&quot;: &quot;Lilit|&quot;, &quot;reason&quot;: &quot;phone length&quot;},
+ {&quot;line&quot;: 5, &quot;raw&quot;: &quot;invalid record&quot;, &quot;reason&quot;: &quot;separator&quot;}]
+</code></pre>
+<p>These are acceptance examples, not an implementation. Choose additional examples independently. A passing example or AI-generated test list does not prove every rule.</p>
+<h2 id="link-to-the-existing-contact-book">Link to the existing contact book</h2>
+<p>Accepted dictionaries use the same name/phone shape as Lesson 15's <code>contacts.py</code> (copied unchanged into practice-project). Pass the accepted list to <code>find_contact</code>. Its lookup is exact and case-sensitive: importing does not silently change that rule. Importing creates a batch result; merging into an existing list is the separate optional stretch.</p>
+</article><footer>Keep a copy of downloaded practice files before editing them.</footer>
+</main></body></html>

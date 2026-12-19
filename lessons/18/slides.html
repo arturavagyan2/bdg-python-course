@@ -1,0 +1,169 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 18 · OOP Basics: Classes &amp; Objects</title><link rel="stylesheet" href="../../vendor/reveal/dist/reveal.css"><link rel="stylesheet" href="../../assets/branding.css"><link rel="stylesheet" href="../../assets/theme.css"><link rel="stylesheet" href="../../assets/classroom.css"><link rel="stylesheet" href="../../assets/coding.css"><style>
+.oop h2{font-size:34px;margin-bottom:20px}.oop .foot{position:absolute;left:42px;bottom:25px;max-width:805px;font-size:16px;color:var(--muted);margin:0;line-height:1.35}
+.oop .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;margin:16px 0}.oop .two>div{min-width:0}
+.oop .window{margin:0}.oop .window .bar{font-size:17px;padding:7px 16px}.oop .window pre{font:21px/1.3 BDGCode;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:14px 16px}
+.oop .explain{font-size:23px;line-height:1.4;margin:16px 0 0}.oop .note{font-size:20px;line-height:1.4;margin:18px 0 0}
+.oop .object{border:2px solid var(--ink);padding:15px 20px}.oop .object h3{font:22px BDGCode;border-bottom:1px solid var(--line);padding-bottom:10px;margin:0 0 10px}.oop .object p{font:23px/1.4 BDGCode;margin:0}
+.oop .term{border-bottom:2px solid var(--ink);padding:12px 0 17px;margin:0 0 15px;font-size:23px}.oop .term code{font-size:24px}.oop .term p{font-size:22px;line-height:1.35;margin:10px 0 0}
+.oop .result{border-left:4px solid var(--ink);padding:8px 18px;margin-top:18px}.oop .result small{display:block;font-size:16px;color:var(--muted);margin-bottom:4px}.oop .result pre{font:22px/1.35 BDGCode;background:white;padding:0;margin:0;white-space:pre-wrap}
+.oop .call{font:26px/1.4 BDGCode;border-left:4px solid var(--ink);background:var(--paper);padding:15px 20px;margin:20px 0}
+.oop .steps{margin-top:22px}.oop .steps p{display:grid;grid-template-columns:40px 1fr;gap:18px;font-size:23px;line-height:1.4;border-bottom:1px solid var(--line);padding:12px 0;margin:0}.oop .steps code{font-size:22px}
+.oop .error{font:22px/1.4 BDGCode;margin:18px 0;border-left:4px solid var(--ink);padding-left:18px}
+.oop .fix{margin:22px 0;font-size:22px;border-top:2px solid var(--ink);padding-top:14px}.oop .fix code{font-size:26px;display:block;margin-bottom:12px}
+.oop .reference{display:grid;grid-template-columns:100px 55px 1fr;gap:12px 18px;align-items:center;margin:18px 0}.oop .reference code{font-size:25px;line-height:1.8}.oop .arrows{font-size:30px;text-align:center}.oop .reference .object{padding:9px 18px}.oop .reference .object h3{font-size:19px;padding-bottom:5px;margin-bottom:6px}.oop .reference .object p{font-size:21px}
+# records .window pre{font-size:20px;line-height:1.27}#class .window pre{font-size:21px}#references .window pre{font-size:20px;line-height:1.25}#transfer-code .window pre{font-size:21px;line-height:1.3}#instances .window pre{font-size:20px;line-height:1.2}#instances .object{padding:10px 16px}#instances .object p{font-size:21px}#instances .two{margin:12px 0}#instances .result{padding:3px 15px;margin-top:10px}#instances .result pre{font-size:21px;line-height:1.2}#fresh-list .window pre{font-size:20px;line-height:1.25}#fresh-list .result{margin-top:10px;padding:3px 15px}
+
+.oop .stack{display:grid;gap:20px}.oop .two.wide-code{grid-template-columns:1.85fr 1fr}
+# objects .explain{margin:0 0 18px}#objects .object h3{font-size:19px}
+# execution .steps p{padding:8px 0;line-height:1.3}#execution .steps{margin-top:12px}
+# method .call{margin-top:0}#method .two{margin-bottom:10px}
+# error-self .error,#error-str .error{font-size:20px;line-height:1.35}
+# error-self .explain,#error-str .note{font-size:22px}
+# transfer .object{padding:10px 18px}#transfer .object h3{padding-bottom:6px;margin-bottom:6px}
+# practice-b .two{margin:10px 0}#practice-b .term{padding:8px 0 10px;margin-bottom:8px}
+# practice-c .two{margin:10px 0}#practice-c .term{padding:8px 0;margin-bottom:5px}
+# rejected-state .window pre{font-size:20px;line-height:1.3}
+
+#return-state .window pre{font-size:19px;line-height:1.35}
+#practice-d .term code,#practice-e .term code{display:block;margin-top:10px}
+</style></head><body><div class="reveal teaching-deck coding-deck oop"><div class="slides"><section id="objects"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>A class defines one kind of account</h2><div class="two"><div><p class="explain">Each account stores its own state. Both use the same deposit, withdrawal and transfer definitions.</p><div class="window editor"><div class="bar">After creating these two accounts</div><pre data-code="s1">a.deposit(20)
+print(a.balance, b.balance)</pre></div><div class="fragment result"><small>Output</small><pre data-kind="output">120 20</pre></div></div><div class="stack"><div class="object"><h3>a · before call</h3><p>owner = "Mina"</p><p>balance = 100</p></div><div class="object"><h3>b · before call</h3><p>owner = "Sam"</p><p>balance = 20</p></div></div></div><p class="foot">Lesson 18 · Object = runtime value · Instance = object of a particular class</p></section>
+<section id="records"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>Start with data and a standalone function</h2><div class="two wide-code"><div><div class="window editor"><div class="bar">Python</div><pre data-code="s2">def deposit(account, amount):
+    if amount &lt;= 0:
+        return False
+    account[&quot;balance&quot;] += amount
+    return True
+
+mina = {&quot;owner&quot;: &quot;Mina&quot;, &quot;balance&quot;: 100}
+sam = {&quot;owner&quot;: &quot;Sam&quot;, &quot;balance&quot;: 20}
+print(deposit(mina, 20))
+print(mina[&quot;balance&quot;], sam[&quot;balance&quot;])</pre></div></div><div><p class="explain">The account argument selects the dictionary. The function changes that record and returns a separate result.</p><div class="fragment result"><small>Output</small><pre data-kind="output">True
+120 20</pre></div></div></div><p class="foot">W1 / R · The dictionary/function approach works; classes offer another organization</p></section>
+<section id="styles"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>Keep account rules with the account type</h2><div class="two"><div class="window editor"><div class="bar">Dictionary + function</div><pre data-code="s3">deposit(mina, 20)
+mina[&quot;balance&quot;]</pre></div><div class="window editor"><div class="bar">Instance + method</div><pre data-code="s4">a.deposit(20)
+a.balance</pre></div></div><p class="explain">A class names a kind of record and defines its operations once. Instances hold different values while sharing those definitions.</p><p class="note">Classes help organize related state and behavior. They do not automatically validate every assignment or make attributes private.</p><p class="foot">Lists and dictionaries are already Python objects; a class lets us define a new kind</p></section>
+<section id="class"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>Define the class; initialize each instance</h2><div class="window editor"><div class="bar">First BankAccount version</div><pre data-code="s5">class BankAccount:
+    def __init__(self, owner, balance=0):
+        if balance &lt; 0:
+            raise ValueError(&quot;negative opening balance&quot;)
+        self.owner = owner
+        self.balance = balance</pre></div><p class="explain">The class defines a type. <code>__init__</code> stores owner and balance on each new instance through <code>self</code>.</p><p class="foot">W2 · The class call returns the instance; __init__ implicitly returns None</p></section>
+<section id="execution"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>What executes during construction?</h2><div class="call">a = BankAccount("Mina", 100)</div><div class="steps"><p><b>1</b><span>Python creates a new BankAccount instance.</span></p><p><b>2</b><span>It calls <code>__init__</code> with self = new instance, owner = "Mina", balance = 100.</span></p><p><b>3</b><span>The body stores attributes. A negative balance raises before storing them.</span></p><p><b>4</b><span>The class call supplies the initialized instance; <code>a</code> refers to it.</span></p></div><p class="foot">Defining the method earlier did not execute its body · __init__ must return None</p></section>
+<section id="attributes"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>A parameter and an attribute have different jobs</h2><div class="two"><div><div class="term"><code>owner</code><p>Parameter during this call</p></div><div class="term"><code>self.owner</code><p>Attribute stored on this instance</p></div></div><div class="window editor"><div class="bar">Python</div><pre data-code="s6">label = &quot;Mina&quot;
+a = BankAccount(label, 100)
+label = &quot;Nora&quot;
+print(a.owner)</pre></div></div><div class="fragment result"><small>Output</small><pre data-kind="output">Mina</pre></div><p class="explain">Reassigning the input variable does not rewrite the stored owner. <code>self</code> is the conventional name for the current instance, not a keyword.</p><p class="foot">An attribute is not a shared local variable · Use self.attribute to store state</p></section>
+<section id="instances"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>Two constructor calls create two instances</h2><div class="two"><div><div class="window editor"><div class="bar">Python</div><pre data-code="s7">a = BankAccount(&quot;Mina&quot;, 100)
+b = BankAccount(&quot;Sam&quot;, 20)
+a.balance = 120
+print(a.balance, b.balance)
+print(a is b)</pre></div><div class="fragment result"><small>Output</small><pre data-kind="output">120 20
+False</pre></div></div><div class="stack"><div class="object"><h3>a</h3><p>owner = "Mina"</p><p>balance = 120</p></div><div class="object"><h3>b</h3><p>owner = "Sam"</p><p>balance = 20</p></div></div></div><p class="foot">W2 · is tests identity · Public attribute assignment bypasses method checks</p></section>
+<section id="practice-a"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>Apply initialization to a Counter</h2><div class="window editor"><div class="bar">Required behavior; implement the class yourself</div><pre data-code="s8">first = Counter(&quot;Steps&quot;, 2)
+second = Counter(&quot;Tries&quot;, 7)
+first.value = 5</pre></div><div class="two"><div class="term"><b>Store per instance</b><p>label and value; default value 0</p></div><div class="term"><b>Reject negative starts</b><p>ValueError before storing state</p></div></div><p class="explain">After the change: first.value is 5, second.value stays 7. Check a third counter using the default.</p><p class="foot">A ·9 min · Complete __init__ in your Counter class, then create fresh objects</p></section>
+<section id="method"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>Python supplies the instance as self</h2><div class="two"><div><div class="call">a.deposit(20)</div><div class="window editor"><div class="bar">Python</div><pre data-code="s9">a.deposit(20)
+# Explicit call form:
+# BankAccount.deposit(a, 20)</pre></div></div><div><div class="term"><code>self ← a</code><p>The object before the dot</p></div><div class="term"><code>amount ← 20</code><p>The explicit argument</p></div></div></div><p class="explain">Run one spelling for one deposit. Inside the body, <code>self.balance</code> means this account’s balance. A call on b supplies b instead.</p><p class="foot">W3 · The method is defined once on the class and runs for the selected instance</p></section>
+<section id="deposit"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>A method can validate, update and return</h2><div class="window editor"><div class="bar">Inside BankAccount</div><pre data-code="s10">def deposit(self, amount):
+    if amount &lt;= 0:
+        return False
+    self.balance += amount
+    return True</pre></div><div class="two"><div class="term"><b>deposit(20)</b><p>True; balance 100 becomes 120</p></div><div class="term"><b>deposit(0)</b><p>False; balance stays 120</p></div></div><p class="foot">W3 · Rejection returns before mutation · Use positive integer classroom units</p></section>
+<section id="return-state"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>A returned value does not store a change</h2><div class="two"><div><div class="window editor"><div class="bar">Wrong for a deposit operation</div><pre data-code="s11">def deposit(self, amount):
+    return self.balance + amount</pre></div><div class="term"><code>result = 120</code><p>balance remains 100</p></div></div><div><div class="window editor"><div class="bar">Required body after validation</div><pre data-code="s12">self.balance += amount
+return True</pre></div><div class="term"><code>result = True</code><p>balance becomes 120</p></div></div></div><p class="explain">The assignment changes stored state. The return gives the caller a result. These are separate actions.</p><p class="foot">Compare both the operation’s result and the instance’s state</p></section>
+<section id="practice-b"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>Add operations to your Counter</h2><div class="two"><div><div class="window editor"><div class="bar">Expected calls; implement add/reset yourself</div><pre data-code="s13">c = Counter(&quot;Steps&quot;, 2)
+print(c.add(3), c.value)
+print(c.add(0), c.value)
+print(c.reset(), c.value)</pre></div></div><div><div class="result"><small>Output</small><pre data-kind="output">True 5
+False 5
+None 0</pre></div><p class="explain">add rejects nonpositive amounts. reset changes only this instance and returns None. A second counter must remain unchanged.</p></div></div><p class="foot">B ·12 min · Edit your class, rerun its definition, create fresh instances and check both states</p></section>
+<section id="error-self"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>Missing self causes an argument-count error</h2><div class="two"><div><div class="window editor"><div class="bar">Intentional mistake X1</div><pre data-code="s14">class BrokenAccount:
+    def deposit(amount):
+        return amount
+
+BrokenAccount().deposit(20)</pre></div><p class="error">TypeError: deposit receives two arguments but declares one</p></div><div><div class="window editor"><div class="bar">Correct the parameter list</div><pre data-code="s15">def deposit(self, amount):
+    return amount</pre></div><p class="explain">The instance arrives automatically. Keep the normal call and add self to the definition.</p></div></div><p class="foot">X1 · Do not pass the instance a second time at the call</p></section>
+<section id="error-attribute"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>Local assignment does not create an attribute</h2><div class="window editor"><div class="bar">Intentional mistake X2</div><pre data-code="s16">class BrokenAccount:
+    def __init__(self, balance):
+        balance = balance
+
+print(BrokenAccount(10).balance)</pre></div><p class="error">AttributeError: no balance attribute exists</p><div class="fix"><code>self.balance = balance</code><span>Store the input on this instance.</span></div><p class="foot">X2 · Right side reads the parameter; left side creates the instance attribute</p></section>
+<section id="error-init"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>__init__ initializes; the class call returns</h2><div class="window editor"><div class="bar">Intentional mistake X3</div><pre data-code="s17">class BrokenAccount:
+    def __init__(self, balance):
+        self.balance = balance
+        return balance
+
+BrokenAccount(10)</pre></div><p class="error">TypeError: __init__ should return None</p><p class="explain">Remove the return value. The class call supplies the initialized instance to its caller.</p><p class="foot">X3 · A normal method may return data; __init__ has a special initialization contract</p></section>
+<section id="withdraw"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>A full-balance withdrawal is allowed</h2><div class="window editor"><div class="bar">Inside BankAccount</div><pre data-code="s18">def withdraw(self, amount):
+    if amount &lt;= 0 or amount &gt; self.balance:
+        return False
+    self.balance -= amount
+    return True</pre></div><div class="two"><div class="term"><b>40 from 40</b><p>True; balance 0</p></div><div class="term"><b>41 from 40</b><p>False; balance 40</p></div></div><p class="note">&gt; allows an exact-balance withdrawal; &gt;= would reject it.</p><p class="foot">W4 · Check positive amount and enough balance before subtraction</p></section>
+<section id="break"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>Break</h2><p class="big">10 minutes</p><p class="explain">After the break: references, per-instance lists, readable objects and transfers.</p><p class="foot">Resume at minute 70</p></section>
+<section id="references"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>Assignment adds a name; it does not copy</h2><div class="two"><div><div class="window editor"><div class="bar">Two accounts, each starting at 100</div><pre data-code="s19">alias = a
+alias.deposit(5)
+print(a.balance, b.balance)
+print(alias is a)</pre></div><p class="note">A second constructor call creates object B, even with equal starting values.</p></div><div class="stack"><div class="object"><h3>a / alias → Object A</h3><p>owner = "Mina"</p><p>balance = 105</p></div><div class="object"><h3>b → Object B</h3><p>owner = "Mina"</p><p>balance = 100</p></div></div></div><p class="foot">W5 · Method calls through either name reach the same state in Object A</p></section>
+<section id="fresh-list"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>Create mutable state once per instance</h2><div class="two"><div><div class="window editor"><div class="bar">Shared-list mistake</div><pre data-code="s20">class SharedAccount:
+    history = []
+
+a = SharedAccount()
+b = SharedAccount()
+a.history.append(5)
+print(b.history)</pre></div><div class="result"><small>Output</small><pre data-kind="output">[5]</pre></div></div><div><div class="window editor"><div class="bar">Fresh list during every initialization</div><pre data-code="s21">class AccountHistory:
+    def __init__(self):
+        self.history = []
+
+a = AccountHistory()
+b = AccountHistory()
+a.history.append(5)
+print(b.history)</pre></div><div class="result"><small>Output</small><pre data-kind="output">[]</pre></div></div></div><p class="foot">W6 · Independent histories need separate list objects; test two instances</p></section>
+<section id="history"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>A successful deposit adds one history entry</h2><div class="two wide-code"><div><div class="window editor"><div class="bar">BankAccount now has self.history = [] in __init__</div><pre data-code="s22">def deposit(self, amount):
+    if amount &lt;= 0:
+        return False
+    self.balance += amount
+    self.history.append(
+        (&quot;deposit&quot;, amount)
+    )
+    return True</pre></div></div><div><div class="result"><small>History after a.deposit(5)</small><pre data-kind="output">[(&#x27;deposit&#x27;, 5)]</pre></div><p class="explain">Append only after a successful deposit. Rejection leaves balance and history unchanged.</p></div></div><p class="foot">W6 · The tuple records operation and amount; list methods are familiar Python</p></section>
+<section id="practice-c"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>Give each Counter its own history</h2><div class="two"><div class="term"><b>Starting value 2</b><p>add 3, reject 0, reset</p><code>history == [5, 0]</code></div><div class="term"><b>Second Counter</b><p>No operations yet</p><code>history == []</code></div></div><p class="explain">Record the new value after a successful add, and 0 after every reset. An alias shares the same Counter and history.</p><div class="window editor"><div class="bar">Python</div><pre data-code="s23">alias = first
+assert alias is first
+# alias.add(4) must update first too.</pre></div><p class="foot">C ·10 min · Implement history in your own Counter and check two objects plus an alias</p></section>
+<section id="str"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>__str__ returns text about current state</h2><div class="window editor"><div class="bar">Inside BankAccount</div><pre data-code="s24">def __str__(self):
+    return f&quot;{self.owner}: {self.balance} units&quot;</pre></div><div class="two"><div class="window editor"><div class="bar">Python</div><pre data-code="s25">print(a)
+text = str(a)
+print(text)</pre></div><div class="result"><small>Output</small><pre data-kind="output">Mina: 100 units
+Mina: 100 units</pre></div></div><p class="explain">Python calls __str__ for the readable form. The method returns a string; print displays it. The numeric balance stays numeric.</p><p class="foot">W7 · Recompute the description from current attributes each time</p></section>
+<section id="error-str"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>Printing inside __str__ returns the wrong thing</h2><div class="two"><div><div class="window editor"><div class="bar">Intentional mistake X4</div><pre data-code="s26">class BrokenAccount:
+    def __str__(self):
+        print(&quot;Account&quot;)
+
+print(BrokenAccount())</pre></div><p class="error">It prints Account, then raises TypeError because __str__ returned None.</p></div><div><div class="fix"><code>return "Account"</code><span>The outer print displays the returned string.</span></div><p class="note">Returning a number also fails. Do not change numeric state into text just to display it.</p></div></div><p class="foot">X4 · Displaying text and returning text are different operations</p></section>
+<section id="practice-d"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>Make Counter display its current value</h2><div class="two"><div class="term"><b>Before add 3</b><code>Steps: 2</code></div><div class="term"><b>After add 3</b><code>Steps: 5</code></div></div><div class="window editor"><div class="bar">Python</div><pre data-code="s27">before = (counter.value, counter.history.copy())
+print(counter)
+print(counter)
+assert (counter.value, counter.history) == before</pre></div><p class="explain">Implement __str__ yourself. Printing twice must preserve both stored value and history.</p><p class="foot">D ·8 min · Return an f-string from current attributes; create fresh objects for checks</p></section>
+<section id="transfer"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>A transfer updates two existing instances</h2><div class="two"><div class="object"><h3>sender before</h3><p>owner = "Mina"</p><p>balance = 100</p></div><div class="object"><h3>receiver before</h3><p>owner = "Sam"</p><p>balance = 20</p></div></div><div class="call">sender.transfer_to(receiver, 30)</div><div class="two fragment"><div class="object"><h3>sender after</h3><p>owner = "Mina"</p><p>balance = 70</p></div><div class="object"><h3>receiver after</h3><p>owner = "Sam"</p><p>balance = 50</p></div></div><p class="foot">W8 · Combined balance stays 120; this assumes valid integer inputs and account targets</p></section>
+<section id="transfer-code"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>Validate before changing either account</h2><div class="window editor"><div class="bar">Inside BankAccount; each instance has its own history</div><pre data-code="s28">def transfer_to(self, other, amount):
+    if other is self or amount &lt;= 0 or amount &gt; self.balance:
+        return False
+    self.balance -= amount
+    other.balance += amount
+    self.history.append((&quot;sent&quot;, amount))
+    other.history.append((&quot;received&quot;, amount))
+    return True</pre></div><p class="foot">W8 · self is the sender; other is the receiver · All rejection checks precede both updates</p></section>
+<section id="transfer-self"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>Both parameters refer to existing objects</h2><div class="call">sender.transfer_to(receiver, 30)</div><div class="two"><div class="term"><code>self → sender</code><p>Read and subtract self.balance</p></div><div class="term"><code>other → receiver</code><p>Add to other.balance</p></div></div><p class="explain"><code>other is self</code> rejects sending to the same object, including through an alias. No new account is created during a transfer.</p><p class="note">Other is an ordinary parameter name. Both arguments refer to objects that already exist.</p><p class="foot">This is object interaction using the same method-call rule, not inheritance</p></section>
+<section id="rejected-state"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>Check the rejected result and both states</h2><div class="two wide-code"><div><div class="window editor"><div class="bar">Python</div><pre data-code="s29">sender = BankAccount(&quot;Mina&quot;, 100)
+receiver = BankAccount(&quot;Sam&quot;, 20)
+before = (sender.balance, receiver.balance)
+result = sender.transfer_to(receiver, 101)
+print(result)
+print(sender.balance, receiver.balance)
+assert (sender.balance, receiver.balance) == before</pre></div></div><div><div class="fragment result"><small>Output</small><pre data-kind="output">False
+100 20</pre></div><p class="explain">Also compare both histories. Test exact-balance success separately using fresh accounts.</p></div></div><p class="foot">Use independent expected values · A False result alone does not prove state was preserved</p></section>
+<section id="practice-e"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>Build StockBin with a capacity rule</h2><div class="two"><div class="term"><b>left: pen</b><code>quantity 6 / capacity 10</code></div><div class="term"><b>right: pen</b><code>quantity 1 / capacity 5</code></div></div><div class="call">left.move_to(right, 3)</div><p class="explain">Success leaves 3 and 4. A further move of 2 fails: the destination has space for only 1. Both quantities must stay unchanged.</p><p class="note">Implement initialization, add, remove, move_to and __str__. Reject invalid amounts, self-moves and different item kinds before updates.</p><p class="foot">E ·35 min independent work · Exact contract, starter and checks beside code in practice.ipynb</p></section>
+<section id="exit"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>Trace the call through state and result</h2><div class="window editor"><div class="bar">Fresh accounts: sender 30, receiver 5</div><pre data-code="s30">alias = sender
+result = alias.transfer_to(receiver, 10)
+print(result, sender.balance, receiver.balance)</pre></div><div class="fragment"><div class="result"><small>Output</small><pre data-kind="output">True 20 15</pre></div><p class="explain">self receives the sender object. other receives the receiver. The two balances change; result receives True. alias and sender still refer to the same object.</p></div><p class="foot">Save code and checks · No new homework or deadline · Inheritance starts in a later lesson</p></section></div></div><script src="../../vendor/reveal/dist/reveal.js"></script><script src="../../vendor/reveal/dist/plugin/notes.js"></script><script src="../../assets/deck.js"></script></body></html>

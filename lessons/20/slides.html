@@ -1,0 +1,197 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 20 · Composition, Encapsulation &amp; Class Design</title><link rel="stylesheet" href="../../vendor/reveal/dist/reveal.css"><link rel="stylesheet" href="../../assets/branding.css"><link rel="stylesheet" href="../../assets/theme.css"><link rel="stylesheet" href="../../assets/classroom.css"><link rel="stylesheet" href="../../assets/coding.css"><style>
+.oop h2{font-size:34px;margin-bottom:20px}.oop .foot{position:absolute;left:42px;bottom:25px;max-width:805px;font-size:16px;color:var(--muted);margin:0;line-height:1.35}
+.oop .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;margin:16px 0}.oop .two>div{min-width:0}
+.oop .window{margin:0}.oop .window .bar{font-size:17px;padding:7px 16px}.oop .window pre{font:21px/1.3 BDGCode;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:14px 16px}
+.oop .explain{font-size:23px;line-height:1.4;margin:16px 0 0}.oop .note{font-size:20px;line-height:1.4;margin:18px 0 0}
+.oop .object{border:2px solid var(--ink);padding:15px 20px}.oop .object h3{font:22px BDGCode;border-bottom:1px solid var(--line);padding-bottom:10px;margin:0 0 10px}.oop .object p{font:23px/1.4 BDGCode;margin:0}
+.oop .term{border-bottom:2px solid var(--ink);padding:12px 0 17px;margin:0 0 15px;font-size:23px}.oop .term code{font-size:24px}.oop .term p{font-size:22px;line-height:1.35;margin:10px 0 0}
+.oop .result{border-left:4px solid var(--ink);padding:8px 18px;margin-top:18px}.oop .result small{display:block;font-size:16px;color:var(--muted);margin-bottom:4px}.oop .result pre{font:22px/1.35 BDGCode;background:white;padding:0;margin:0;white-space:pre-wrap}
+.oop .call{font:26px/1.4 BDGCode;border-left:4px solid var(--ink);background:var(--paper);padding:15px 20px;margin:20px 0}
+.oop .steps{margin-top:22px}.oop .steps p{display:grid;grid-template-columns:40px 1fr;gap:18px;font-size:23px;line-height:1.4;border-bottom:1px solid var(--line);padding:12px 0;margin:0}.oop .steps code{font-size:22px}
+.oop .error{font:22px/1.4 BDGCode;margin:18px 0;border-left:4px solid var(--ink);padding-left:18px}
+.oop .fix{margin:22px 0;font-size:22px;border-top:2px solid var(--ink);padding-top:14px}.oop .fix code{font-size:26px;display:block;margin-bottom:12px}
+.oop .reference{display:grid;grid-template-columns:100px 55px 1fr;gap:12px 18px;align-items:center;margin:18px 0}.oop .reference code{font-size:25px;line-height:1.8}.oop .arrows{font-size:30px;text-align:center}.oop .reference .object{padding:9px 18px}.oop .reference .object h3{font-size:19px;padding-bottom:5px;margin-bottom:6px}.oop .reference .object p{font-size:21px}
+# records .window pre{font-size:20px;line-height:1.27}#class .window pre{font-size:21px}#references .window pre{font-size:20px;line-height:1.25}#transfer-code .window pre{font-size:21px;line-height:1.3}#instances .window pre{font-size:20px;line-height:1.2}#instances .object{padding:10px 16px}#instances .object p{font-size:21px}#instances .two{margin:12px 0}#instances .result{padding:3px 15px;margin-top:10px}#instances .result pre{font-size:21px;line-height:1.2}#fresh-list .window pre{font-size:20px;line-height:1.25}#fresh-list .result{margin-top:10px;padding:3px 15px}
+
+.oop .stack{display:grid;gap:20px}.oop .two.wide-code{grid-template-columns:1.85fr 1fr}
+# objects .explain{margin:0 0 18px}#objects .object h3{font-size:19px}
+# execution .steps p{padding:8px 0;line-height:1.3}#execution .steps{margin-top:12px}
+# method .call{margin-top:0}#method .two{margin-bottom:10px}
+# error-self .error,#error-str .error{font-size:20px;line-height:1.35}
+# error-self .explain,#error-str .note{font-size:22px}
+# transfer .object{padding:10px 18px}#transfer .object h3{padding-bottom:6px;margin-bottom:6px}
+# practice-b .two{margin:10px 0}#practice-b .term{padding:8px 0 10px;margin-bottom:8px}
+# practice-c .two{margin:10px 0}#practice-c .term{padding:8px 0;margin-bottom:5px}
+# rejected-state .window pre{font-size:20px;line-height:1.3}
+
+#return-state .window pre{font-size:19px;line-height:1.35}
+#practice-d .term code,#practice-e .term code{display:block;margin-top:10px}
+
+.oop .two{gap:24px}.oop .window pre{font-size:20px;line-height:1.28;white-space:pre;overflow-wrap:normal}.oop .two.codewide{grid-template-columns:1.6fr 1fr}.oop .explain{font-size:22px;line-height:1.35}.oop .note{font-size:20px}.oop .object p{font-size:21px}.oop .steps p{font-size:22px;padding:9px 0}.oop .term{font-size:22px;padding:9px 0;margin-bottom:9px}.oop .result pre{font-size:21px}.oop .result{margin-top:12px}.oop h2{font-size:32px}.oop .call{font-size:25px;margin:16px 0}.oop .window .bar{font-size:16px}.oop .object h3{font-size:21px}.oop .note code,.oop .explain code{font-size:inherit}
+
+#collision .two{grid-template-columns:1fr 1.2fr} #cls .two{grid-template-columns:1.55fr 1fr}
+
+#collision-code .window pre{line-height:1.2}
+
+#factory .window pre{line-height:1.18}
+</style></head><body><div class="reveal teaching-deck coding-deck oop"><div class="slides"><section id="composition"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>Composition, Encapsulation & Class Design</h2><p class="explain">Coordinate several task objects, control valid changes, and choose which method needs an instance, a class or neither.</p><div class="two"><div><div class="object"><h3>Task</h3><p>one title</p><p>one completion state</p></div></div><div><div class="object"><h3>TaskManager</h3><p>a list of tasks</p><p>selection and report order</p></div></div></div><p class="note">Lesson 19 varied behavior through inheritance. Today we assign responsibilities between collaborating objects.</p><p class="foot">Lesson 20 · R first: inherited initialization and overridden display ·5 min</p></section>
+<section id="bad-manager"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>A manager is not a kind of task</h2><div class="two"><div><div class="window editor"><div class="bar">Python</div><pre data-code="s1">class BadManager(Task):
+    pass
+
+m = BadManager(&quot;all tasks&quot;)
+m.complete()
+print(m.done)</pre></div></div><div><div class="fragment result"><small>Output</small><pre data-kind="output">True</pre></div></div></div><p class="explain">Only this one flag changed. There is no collection and no selected task. Inheriting an unrelated operation hides the actual responsibility.</p><p class="foot">W1 · Before refactoring: valid Python, wrong object relationship</p></section>
+<section id="manager"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>Store task objects in a separate manager</h2><div class="window editor"><div class="bar">Python</div><pre data-code="s2">class TaskManager:
+    def __init__(self):
+        self._tasks = []
+    def add(self, task):
+        self._tasks.append(task)
+    def summaries(self):
+        return [task.summary() for task in self._tasks]</pre></div><p class="note">TaskManager has task objects. It does not inherit Task. Each manager gets a fresh list; each task keeps responsibility for its own behavior.</p><p class="foot">W1 · _tasks is an internal-name convention; access behavior comes later</p></section>
+<section id="delegation"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>A manager selects; a task changes its state</h2><div class="window editor"><div class="bar">Inside TaskManager</div><pre data-code="s3">def complete_at(self, index):
+    if index &lt; 0:
+        return False
+    if index &gt;= len(self._tasks):
+        return False
+    self._tasks[index].complete()
+    return True</pre></div><p class="note">Manager self selects the task; task.complete() receives that selected task as its self. Reject -1 before indexing.</p><p class="foot">W1 · A supported invalid selection returns False without changing tasks</p></section>
+<section id="relationship"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>Follow references to current object state</h2><div class="two"><div><div class="object"><h3>left._tasks and right._tasks</h3><p>two different lists</p><p>both contain shared</p></div></div><div><div class="object"><h3>shared → one Task</h3><p>title = &quot;Review&quot;</p><p>done = False</p></div></div></div><div class="two"><div><div class="window editor"><div class="bar">Python</div><pre data-code="s4">shared.complete()
+print(left.summaries())
+print(right.summaries())</pre></div></div><div><div class="fragment result"><small>Output</small><pre data-kind="output">[&#x27;[x] Review&#x27;]
+[&#x27;[x] Review&#x27;]</pre></div></div></div><p class="foot">W2 · The same task can be associated with more than one manager</p></section>
+<section id="responsibilities"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>Choose is-a or has-a from actual behavior</h2><div class="two"><div><div class="term"><b>UrgentTask → Task</b><p>A compatible kind; inherits completion, overrides summary.</p></div></div><div><div class="term"><b>TaskManager → list of Task objects</b><p>Has/uses tasks; delegates completion and asks for summaries.</p></div></div></div><p class="explain">Passing in a task shares an existing object. Creating Task(...) inside a manager would create a new object instead. Neither choice follows automatically from using a class.</p><p class="foot">W1/W2 · Responsibilities decide the relationship</p></section>
+<section id="practice-a"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>Keep an object reference rather than a snapshot</h2><div class="window editor"><div class="bar">Required behavior</div><pre data-code="s5">m = Metric(4)
+r = Report(m)
+m.value = 7
+print(r.total())</pre></div><div class="result"><small>Output</small><pre data-kind="output">7</pre></div><p class="explain">Report has a Metric and reads its current value. A cached number from construction would stay 4. Another Metric should remain independent.</p><p class="foot">A ·9 min · Implement Report beside the supplied Metric</p></section>
+<section id="public"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>A public attribute can bypass your intended rule</h2><div class="window editor"><div class="bar">Python</div><pre data-code="s6">task = Task(&quot;Review&quot;)
+task.title = &quot;   &quot;
+print(repr(task.title))</pre></div><div class="fragment result"><small>Output</small><pre data-kind="output">&#x27;   &#x27;</pre></div><p class="explain">The earlier class accepts this assignment. A separate rename method would not stop it. We need a consistent supported update path if blank titles are invalid.</p><p class="foot">W3 · Encapsulation combines state with operations that maintain its rules</p></section>
+<section id="getter"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>@property gives a method attribute syntax</h2><div class="two codewide"><div><div class="window editor"><div class="bar">Python</div><pre data-code="s7">class Task:
+    def __init__(self, title):
+        self._title = title
+    @property
+    def title(self):
+        return self._title
+
+print(Task(&quot;Review&quot;).title)</pre></div></div><div><div class="fragment result"><small>Output</small><pre data-kind="output">Review</pre></div></div></div><p class="note">The @ line configures the function below it as a property getter. task.title calls it automatically; task.title() would try to call the returned string.</p><p class="foot">Getter first · Next add a setter to the same public name</p></section>
+<section id="setter"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>A setter validates the candidate before storage</h2><div class="window editor"><div class="bar">Inside Task: setter for the existing title property</div><pre data-code="s8">@title.setter
+def title(self, value):
+    cleaned = value.strip()
+    if not cleaned:
+        raise ValueError(&quot;blank title&quot;)
+    self._title = cleaned</pre></div><p class="explain"><code>task.title = " Send "</code> calls this setter with task as self and the text as value. Validation finishes before _title changes.</p><p class="foot">W4 · @title.setter attaches assignment behavior to title</p></section>
+<section id="construction"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>Construction should use the same validation path</h2><div class="two"><div><div class="window editor"><div class="bar">Inside the property-based Task</div><pre data-code="s9">def __init__(self, title):
+    self.title = title
+    self._done = False</pre></div></div><div><div class="steps"><p><b>1</b><span>Task(" Review ") calls __init__.</span></p><p><b>2</b><span>self.title=title invokes the setter.</span></p><p><b>3</b><span>Setter rejects blank text or stores cleaned _title.</span></p></div></div></div><p class="note">Assigning _title directly in __init__ would bypass the rule. Getter and setter use backing storage; constructor and callers use public syntax.</p><p class="foot">W4 · One rule for direct construction and later assignment</p></section>
+<section id="rejected"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>Rejected assignment must preserve the old state</h2><div class="two"><div><div class="window editor"><div class="bar">Python</div><pre data-code="s10">task = Task(&quot;Review&quot;)
+try:
+    task.title = &quot;   &quot;
+except ValueError:
+    print(&quot;Rejected&quot;)
+print(task.title)</pre></div></div><div><div class="fragment result"><small>Output</small><pre data-kind="output">Rejected
+Review</pre></div></div></div><p class="note">If _title were assigned before validation, raising would leave invalid state behind. Check the resulting state as well as the exception.</p><p class="foot">W4 · Exception handling is from Lesson 14</p></section>
+<section id="setter-recursion"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>The setter must not assign its own property</h2><div class="two"><div><div class="window editor"><div class="bar">Intentional faulty setter</div><pre data-code="s11">@title.setter
+def title(self, value):
+    self.title = value</pre></div></div><div><p class="explain">That assignment calls the same setter again. It never reaches backing storage.</p><div class="fragment result"><small>Output</small><pre data-kind="output">RecursionError</pre></div></div></div><p class="note">Correct storage after validation: <code>self._title = cleaned</code>. The underscore is not magic; the different name avoids reentering title.</p><p class="foot">X1 / F1 · Same recursion cause as Lesson 19, different access trigger</p></section>
+<section id="readonly"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>A getter-only property exposes a controlled read</h2><div class="two"><div><div class="window editor"><div class="bar">Inside Task</div><pre data-code="s12">@property
+def done(self):
+    return self._done
+
+def complete(self):
+    self._done = True</pre></div></div><div><div><div class="term"><b>Read supported</b><p><code>task.done</code> returns current flag.</p></div></div><div><div class="term"><b>Assignment unsupported</b><p><code>task.done=True</code> raises AttributeError.</p></div></div></div></div><p class="note">Use task.complete() for the public state transition. Read-only here means no setter on this public property, not an immutable or secret object.</p><p class="foot">X2 / F2 · Only add a setter if direct assignment belongs in the contract</p></section>
+<section id="practice-b"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>Make construction and updates agree</h2><div class="two"><div><div class="object"><h3>Limit integer range</h3><p>0 and 100 accepted</p><p>-1 and 101 rejected</p></div></div><div><div class="object"><h3>After a rejected update</h3><p>ValueError raised</p><p>previous limit unchanged</p></div></div></div><p class="explain">Implement the limit property backed by _limit. Use the property in __init__, then test both entry paths and both endpoints.</p><p class="foot">B ·12 min · Full task and starter in practice.ipynb</p></section>
+<section id="underscore"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>One underscore is an interface convention</h2><div class="two"><div><div class="window editor"><div class="bar">Python</div><pre data-code="s13">task = Task(&quot;Review&quot;)
+print(task.title)
+print(task._title)
+task._title = &quot;&quot;
+print(repr(task.title))</pre></div></div><div><div class="fragment result"><small>Output</small><pre data-kind="output">Review
+Review
+&#x27;&#x27;</pre></div></div></div><p class="explain">Python permits _title access. The underscore asks application code to use the public interface. Deliberate bypass skips the property rule.</p><p class="foot">W5 · Encapsulation is not a security boundary</p></section>
+<section id="mangling"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>Double underscores change the stored name</h2><div class="two"><div><div class="window editor"><div class="bar">Python</div><pre data-code="s14">class Task:
+    def __init__(self):
+        self.__note = &quot;internal&quot;
+
+job = Task()
+print(job._Task__note)</pre></div></div><div><div class="fragment result"><small>Output</small><pre data-kind="output">internal</pre></div></div></div><p class="note">Inside Task, __note becomes _Task__note. Outside job.__note is not that spelling and raises AttributeError. The transformed name is still accessible.</p><p class="foot">W6 / X3 / F3 · Name mangling avoids accidental name collisions; it is not secrecy</p></section>
+<section id="collision-code"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>Mangling uses the class where code is defined</h2><div class="window editor"><div class="bar">W6: two definitions, one child instance</div><pre data-code="s25">class Task:
+    def __init__(self):
+        self.__note = &quot;parent&quot;
+    def note(self):
+        return self.__note
+class UrgentTask(Task):
+    def __init__(self):
+        super().__init__()
+        self.__note = &quot;child&quot;
+    def child_note(self):
+        return self.__note</pre></div><p class="note">Both internal spellings coexist on one UrgentTask instance.</p><p class="foot">W6 · Names ending with two underscores, such as __init__, are not mangled this way</p></section>
+<section id="collision"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>Parent and child internal names can coexist</h2><div class="two"><div><div class="object"><h3>One UrgentTask instance</h3><p>_Task__note = &quot;parent&quot;</p><p>_UrgentTask__note = &quot;child&quot;</p></div></div><div><div class="window editor"><div class="bar">Python</div><pre data-code="s15">print(job.note(), job.child_note())
+print(job._Task__note)</pre></div></div></div><div class="fragment result"><small>Output</small><pre data-kind="output">parent child
+parent</pre></div><p class="note">A parent method refers to the parent spelling; a child method refers to the child spelling. This is why double underscores may help subclass authors.</p><p class="foot">W6 · Public name / _internal convention / __mangled internal name</p></section>
+<section id="break"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>Break</h2><p class="explain">10 minutes</p><p class="note">Next: instance methods, static rules, class factories and an independent refactor.</p><p class="foot">Resume at minute 70</p></section>
+<section id="method-kinds"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>Choose a method by the input it needs</h2><div class="two"><div><div class="term"><b>Instance method</b><p><code>task.complete()</code><br>Python supplies task as self; updates that object.</p></div></div><div><div class="term"><b>Class method</b><p><code>Task.from_text(text)</code><br>Python supplies the calling class as cls.</p></div></div></div><div class="term"><b>Static method</b><p><code>Task.valid_title(text)</code><br>No implicit object or class; text is the only input.</p></div><p class="note">The names self and cls are conventions. The decorators determine automatic argument behavior.</p><p class="foot">Methods are not three levels of difficulty; they serve different inputs</p></section>
+<section id="static"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>A title rule can run before any task exists</h2><div class="two codewide"><div><div class="window editor"><div class="bar">Python</div><pre data-code="s16">class Task:
+    @staticmethod
+    def valid_title(text):
+        return bool(text.strip())
+
+print(Task.valid_title(&quot;Review&quot;))
+print(Task.valid_title(&quot;  &quot;))</pre></div></div><div><div class="fragment result"><small>Output</small><pre data-kind="output">True
+False</pre></div></div></div><p class="note">@staticmethod leaves only the arguments you write. The rule needs no title already stored on an instance.</p><p class="foot">W7 · A module-level helper would also be reasonable</p></section>
+<section id="shared-rule"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>The helper decides validity; the setter enforces it</h2><div class="window editor"><div class="bar">Inside final Task</div><pre data-code="s17">@title.setter
+def title(self, value):
+    cleaned = value.strip()
+    if not Task.valid_title(cleaned):
+        raise ValueError(&quot;blank title&quot;)
+    self._title = cleaned</pre></div><p class="explain">The helper returns True/False for candidates. The setter owns rejection and state change. Both creation and later assignment still use this setter.</p><p class="foot">W7 · Reuse the rule without duplicating range/blank checks</p></section>
+<section id="practice-c"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>Keep a related rule independent of instance state</h2><div class="window editor"><div class="bar">Required helper behavior</div><pre data-code="s18">print(Interval.valid_bounds(2, 2))
+print(Interval.valid_bounds(3, 2))</pre></div><div class="result"><small>Output</small><pre data-kind="output">True
+False</pre></div><p class="explain">Implement the static rule and use it in __init__. The helper returns a boolean; invalid construction raises ValueError. Equal endpoints are valid.</p><p class="foot">C ·8 min · Add no implicit self or cls to this helper</p></section>
+<section id="factory"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>A factory parses a different input form</h2><div class="window editor"><div class="bar">Inside Task</div><pre data-code="s19">@classmethod
+def from_text(cls, text):
+    title, status = text.split(&quot;|&quot;)
+    status = status.strip()
+    if status not in [&quot;pending&quot;, &quot;done&quot;]:
+        raise ValueError(&quot;unknown status&quot;)
+    task = cls(title.strip())
+    if status == &quot;done&quot;:
+        task.complete()
+    return task</pre></div><p class="note">A different input form: "Review | done" becomes a completed Task.</p><p class="foot">W8 · Split/trim fields; reject unknown status; normal initialization still validates the title</p></section>
+<section id="cls"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>cls preserves the class used for the call</h2><div class="two"><div><div class="window editor"><div class="bar">Python</div><pre data-code="s20">job = UrgentTask.from_text(
+    &quot; Send | pending&quot;
+)
+print(type(job) is UrgentTask)
+print(job.summary())</pre></div></div><div><div class="fragment result"><small>Output</small><pre data-kind="output">True
+URGENT: [ ] Send</pre></div></div></div><p class="note">Returning Task(...) would hard-code the parent. cls(...) constructs UrgentTask here because its constructor accepts the same title input.</p><p class="foot">W8 · A child requiring extra constructor inputs needs its own suitable factory</p></section>
+<section id="factory-errors"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>Factories should reuse constructor rejection</h2><div class="two codewide"><div><div class="window editor"><div class="bar">Python</div><pre data-code="s21">try:
+    Task.from_text(&quot; | pending&quot;)
+except ValueError:
+    print(&quot;Rejected&quot;)
+
+task = Task.from_text(
+    &quot;Review | pending&quot;
+)
+print(task.done)</pre></div></div><div><div class="fragment result"><small>Output</small><pre data-kind="output">Rejected
+False</pre></div></div></div><p class="note">Text conversion is not permission to skip validation. Let meaningful errors reach the caller; returning None silently would change the factory contract.</p><p class="foot">W8 · Test result type, stored values and invalid input</p></section>
+<section id="practice-d"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>Parse a Reading while preserving its calling class</h2><div class="window editor"><div class="bar">Required behavior</div><pre data-code="s22">r = Reading.from_text(&quot; A : 7 &quot;)
+s = SpecialReading.from_text(&quot;B:0&quot;)
+print(r.label, r.value)
+print(type(s) is SpecialReading)</pre></div><div class="result"><small>Output</small><pre data-kind="output">A 7
+True</pre></div><p class="explain">Split the documented label:integer shape, trim and convert, then construct via cls. Preserve the existing negative-value rule.</p><p class="foot">D ·8 min · Check values, child type and invalid text</p></section>
+<section id="interact"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>Trace a request across collaborating objects</h2><div class="steps"><p><b>1</b><span>Caller asks manager.complete_at(1).</span></p><p><b>2</b><span>Manager validates the index, selects a Task reference.</span></p><p><b>3</b><span>Selected task.complete changes its own _done state.</span></p><p><b>4</b><span>Next manager.summaries calls each current summary implementation.</span></p></div><p class="note">The manager controls collection behavior; the task controls its public state. No class needs to do both jobs.</p><p class="foot">W9 · Run the complete task-manager snapshot</p></section>
+<section id="results"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>Return a fresh result without exposing the collection</h2><div class="window editor"><div class="bar">Python</div><pre data-code="s23">lines = manager.summaries()
+lines.clear()
+print(manager.summaries())</pre></div><div class="fragment result"><small>Output</small><pre data-kind="output">[&#x27;[ ] Recheck&#x27;, &#x27;URGENT: [x] Send&#x27;]</pre></div><p class="note">Clearing a new list of strings does not clear _tasks. Returning the actual task list would expose collection mutation to callers. A shallow list copy would still share mutable task objects.</p><p class="foot">W9 · Upcoming project still needs IDs, delete/filter and a CLI</p></section>
+<section id="refactor"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>Refactor a working score sheet by responsibility</h2><div class="two"><div><div class="term"><b>Before: one class stores dictionaries</b><p>record(name,value), total(), values() already work.</p></div></div><div><div class="term"><b>After: two collaborating classes</b><p>Score owns value validation; ScoreSheet owns order and totals.</p></div></div></div><p class="explain">First run E0 unchanged. Then adapt calls to record(Score(name,value)). Preserve valid totals and order; add controlled updates and fresh numeric result lists.</p><p class="foot">E0 → E1 · Baseline is supplied; object-based solution stays private</p></section>
+<section id="project-boundary"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>Keep the next project’s decisions for Lesson 21</h2><div class="two"><div><div class="term"><b>Today’s working model</b><p>Task rules, urgent display, object collection, indexed completion, summaries.</p></div></div><div><div class="term"><b>Next project’s work</b><p>Stable IDs, add/delete/filter, command parsing, retry behavior and project tests.</p></div></div></div><p class="note">Use composition for responsibilities and inheritance only for a compatible kind. Keep plain functions for operations that need neither object nor class.</p><p class="foot">W9 · No files, persistence, CLI framework or extra dependency today</p></section>
+<section id="practice-e"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>Build the refactor and prove behavior is preserved</h2><div class="two"><div><div class="object"><h3>Initial sheet</h3><p>values = [40,60]</p><p>total = 100</p></div></div><div><div class="object"><h3>After first Score.value = 50</h3><p>values = [50,60]</p><p>total = 110</p></div></div></div><p class="explain">Reject -1/101 before storage. Test empty sheets, endpoint scores, shared object updates and editing a returned number list. Keep all code in E1 or score_sheet.py.</p><p class="foot">E ·33 min independent ·20 implementation /9 checks /4 save and explain</p></section>
+<section id="exit"><img class="lesson-strip" src="../../assets/bdg-brand-strip.png" alt=""><h2>Explain a valid update and a rejected one</h2><div class="two codewide"><div><div class="window editor"><div class="bar">Python</div><pre data-code="s24">task = Task.from_text(
+    &quot;Review | pending&quot;
+)
+try:
+    task.title = &quot; &quot;
+except ValueError:
+    pass
+print(task.title)
+print(Task.valid_title(&quot;Send&quot;))</pre></div></div><div><div class="fragment result"><small>Output</small><pre data-kind="output">Review
+True</pre></div></div></div><p class="note">Which call receives self, which receives cls, and which receives neither? Show a ScoreSheet check proving current values are read, not cached.</p><p class="foot">Save and local commit/push · Record unfinished work honestly</p></section></div></div><script src="../../vendor/reveal/dist/reveal.js"></script><script src="../../vendor/reveal/dist/plugin/notes.js"></script><script src="../../assets/deck.js"></script></body></html>

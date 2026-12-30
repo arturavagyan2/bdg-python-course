@@ -1,15 +1,15 @@
-# Homework 10 · Submission
+# Homework 8 · Submission
 
 Deadline: **January 15, 2027 at 20:00 Asia/Yerevan (UTC+04:00)**. You may start early, but no work is expected during the holidays; classes resume January 9.
 
-1. Save your completed notebook as `HW10/Task_Management_System_Homework.ipynb` in your existing Homeworks repository. Keep the required class/method names so the public checks can call them. There is no README or assistance-disclosure requirement.
+1. Save your completed notebook as `HW8/HW8_Task_Management_System_Homework.ipynb` in your existing Homeworks repository. Keep the required class/method names so the public checks can call them. There is no README or assistance-disclosure requirement.
 2. Run the class cells in order, then the public checks and your own `run_checks()`. After a class edit, create new objects. Keep intentional failures out of the final notebook.
 3. From the repository root, commit locally and push:
 
 ```bash
 git status
-git add HW10/Task_Management_System_Homework.ipynb
-git commit -m "Complete Homework 10 task management system"
+git add HW8/HW8_Task_Management_System_Homework.ipynb
+git commit -m "Complete Homework 8 task management system"
 git push
 ```
 
